@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>타자기 소리</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@200;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: white;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            cursor: pointer;
+            
+            background-image: url('bg.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+
+            padding-top: 50px;
+        }
+
+        .typewriter-container {
+            position: relative;
+            width: max-content;
+            height: max-content;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 400px; 
+            cursor: pointer;
+        }
+
+        .typewriter-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .typewriter-text {
+            position: absolute;
+            top: -10%;
+            width: 170%;
+            text-align: left;
+            font-family: 'Courier Prime', monospace;
+            font-size: 1.8em;
+            color: #4C3E37;
+            white-space: pre;
+            letter-spacing: 0.1em;
+            word-wrap: break-word;
+            font-weight: 200;
+        }
+
+        .crumple-effect {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.7);
+            z-index: 100;
+            transform: translateY(-50px);
+        }
+
+        .crumple-effect img {
+            width: 50%;
+            object-fit: contain;
+        }
+
+        .header-text {
+            font-size: 1.2em;
+            font-weight: 200;
+            color: #80684F;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header-text">~ 키보드를 통해 타자기를 이용해보세요 ~</div>
+    <div class="typewriter-container" onclick="playTypewriterSound()">
+        <img src="typewriter.png" alt="타자기" class="typewriter-image">
+        <p id="typed-text" class="typewriter-text"></p>
+    </div>
+
+    <script>
+        const typewriterSound = new Audio('typewriter.mp3');
+        const crumpleSound = new Audio('paper-crumple.mp3'); 
+        const typedTextElement = document.getElementById('typed-text');
+        let currentText = '';
+        const MAX_CHARS = 30;
+
+        function playTypewriterSound() {
+            typewriterSound.currentTime = 0;
+            typewriterSound.play();
+        }
+
+        document.addEventListener('keydown', (event) => {
+            const key = event.key;
+
+            if (event.code === 'Backspace' || key === 'Backspace') {
+                playCrumpleEffect();
+            } else if (key.length === 1 && currentText.length < MAX_CHARS) {
+                currentText += key;
+                typedTextElement.textContent = currentText;
+                playTypewriterSound();
+            }
+        });
+
+
+
+        function playCrumpleEffect() {
+            alert("타자기에는 백스페이스가 없습니다!");
+
+            crumpleSound.currentTime = 0;
+            crumpleSound.play();
+
+            setTimeout(() => {
+                const crumpleDiv = document.createElement('div');
+                crumpleDiv.className = 'crumple-effect';
+                crumpleDiv.innerHTML = '<img src="crumple.gif" alt="구겨지는 종이">';
+                document.body.appendChild(crumpleDiv);
+
+                setTimeout(() => {
+                    currentText = '';
+                    typedTextElement.textContent = '';
+                    document.body.removeChild(crumpleDiv);
+                }, 5000);
+            }, 500);
+        }
+    </script>
+</body>
+</html>
